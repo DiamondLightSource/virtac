@@ -100,7 +100,8 @@ class BasePV:
             value: The value that has just been set to the record.
             name: The name of the softioc record that has just been set to.
         """
-        logging.debug("Read value %s on pv %s", value, name)
+        if __debug__:
+            logging.debug("Read value %s on pv %s", value, name)
 
     def set_record_field(self, field: str, value: RecordValueType) -> None:
         """Set a field on this PVs softioc record.
@@ -202,7 +203,8 @@ class BasePV:
         Args:
             value: The value to set to the softioc record.
         """
-        logging.debug(f"PV: {self.name} changed to: {value}")
+        if __debug__:
+            logging.debug(f"PV: {self.name} changed to: {value}")
         self._record.set(value)
 
 
@@ -240,7 +242,9 @@ class ReadSimPV(BasePV):
 
     async def update_from_sim(self) -> None:
         """Read a value from the simulation and set it to this PVs softioc record."""
-        logging.debug(f"Updating pv {self.name}")
+        if __debug__:
+            logging.debug(f"Updating pv {self.name}")
+
         try:
             value = cast(
                 RecordValueType,
@@ -296,7 +300,9 @@ class ReadWriteSimPV(ReadSimPV):
             value: The value that has just been set to self._record.
             name: The name of self._record object.
         """
-        logging.debug("Read value %s on pv %s", value, name)
+        if __debug__:
+            logging.debug("Read value %s on pv %s", value, name)
+
         if self._offset_record is not None:
             offset = await self._offset_record.get_value()
             await self.set_value(value, offset)
@@ -314,10 +320,13 @@ class ReadWriteSimPV(ReadSimPV):
             offset: An optional offset value to add to this PVs pytac element but NOT to
                 its softioc record.
         """
-        logging.debug(f"PV: {self.name} changed to: {value}")
+        if __debug__:
+            logging.debug(f"PV: {self.name} changed to: {value}")
+
         if offset is not None:
             value += offset
-            logging.debug("Adding offset of: %s new value is: %s", offset, value)
+            if __debug__:
+                logging.debug("Adding offset of: %s new value is: %s", offset, value)
 
         # Some PVs such as the LI-RF-MOSC-01:FREQ PV have multiple pytac elements which
         # are all updated from the same PV value.
@@ -326,13 +335,14 @@ class ReadWriteSimPV(ReadSimPV):
         # a single pytac element to multiple pyAT lattice elements.
 
         for item in self._pytac_items:
-            logging.debug(
-                "Updating field %s on lattice element %s for pv: %s to val: %s",
-                self._pytac_field,
-                item,
-                self.name,
-                value,
-            )
+            if __debug__:
+                logging.debug(
+                    "Updating field %s on lattice element %s for pv: %s to val: %s",
+                    self._pytac_field,
+                    item,
+                    self.name,
+                    value,
+                )
             await item.set_value(
                 self._pytac_field,
                 value,
@@ -461,7 +471,8 @@ class MonitorPV(BasePV):
         For the MonitorPV, the set function is called when a camonitor returns, if we
         are monitoring a list of PVs then an index is passed to this function.
         """
-        logging.debug(f"PV: {self.name} changed to: {value}")
+        if __debug__:
+            logging.debug(f"PV: {self.name} changed to: {value}")
         await self.set_value(value)
 
 
@@ -510,10 +521,11 @@ class RefreshPV(MonitorPV):
         """Set the value returned from the monitored PV to this PVs _record and then
         force an update of _record_to_refresh.
         """
-        logging.debug(
-            f"RefreshPV: {self.name} setting its value to {value} and forcing "
-            f"{self._record_to_refresh.name} to process "
-        )
+        if __debug__:
+            logging.debug(
+                f"RefreshPV: {self.name} setting its value to {value} and forcing "
+                f"{self._record_to_refresh.name} to process "
+            )
         self._record.set(value)
         self._record_to_refresh.set_record_field("PROC", 1)
 
@@ -559,10 +571,12 @@ class InversionPV(MonitorPV):
             record_data = numpy.copy(self._record.get())
             record_data[index] = not value
 
+        if __debug__:
+            logging.debug(
+                f"InversionPV: {self.name} inverting data. New data: {record_data}"
+            )
+
         self._record.set(record_data)
-        logging.debug(
-            f"InversionPV: {self.name} inverting data. New data: {record_data}"
-        )
 
 
 class SummationPV(MonitorPV):
@@ -588,8 +602,9 @@ class SummationPV(MonitorPV):
         self, _: RecordValueType | None = None, index: int | None = None
     ) -> None:
         value = sum([await pv.get_value() for pv in self._summate_pvs])
+        if __debug__:
+            logging.debug(f"SummationPV: {self.name} summing data. New value: {value}")
         self._record.set(value)
-        logging.debug(f"SummationPV: {self.name} summing data. New value: {value}")
 
 
 class CollationPV(MonitorPV):
@@ -621,7 +636,8 @@ class CollationPV(MonitorPV):
         else:
             record_data = numpy.copy(self._record.get())
             record_data[index] = value
+        # if __debug__:
+        #     logging.debug(
+        #         f"CollationPV: {self.name} collating data. New value: {value}"
+        #     )
         self._record.set(record_data)
-        # logging.debug(
-        #     f"CollationPV: {self.name} collating data. New value: {value}"
-        # )
