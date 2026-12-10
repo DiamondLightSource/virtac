@@ -12,10 +12,10 @@ import sys
 from typing import cast
 
 import atip
-import cothread
 import numpy
 import pytac
-from cothread.catools import FORMAT_CTRL, caget
+from aioca import FORMAT_CTRL, caget
+from epicscorelibs.ca.dbr import dbr_ctrl_double
 
 # Type alias for data to be stored in VIRTAC csv files
 CSVData = list[tuple[str | int, ...]]
@@ -239,11 +239,11 @@ def get_d2_dummy_limits() -> dict[str, tuple[str, float, float]]:
 
 def get_dummy_ctrl_data(
     pv_name: str, families: set[str], ringmode: str
-) -> cothread.dbr.dbr_ctrl_double:
+) -> dbr_ctrl_double:
     """If running in offline mode, instead of getting limits data from live PVs, we
     create some dummy data."""
 
-    dummy_ctrl_data = cothread.dbr.dbr_ctrl_double()
+    dummy_ctrl_data = dbr_ctrl_double()
     limits_data = (
         get_d2_dummy_limits() if ringmode in D2_RING_MODES else get_d1_dummy_limits()
     )
@@ -338,8 +338,8 @@ async def get_element_pv_data(
 async def generate_pv_limits(
     lattice: pytac.lattice.Lattice, offline: bool = False
 ) -> CSVData:
-    """Loop through each element in the lattice and spawn a cothread which will then
-    do a caget to get pv data for the element.
+    """Loop through each element in the lattice and spawn a new asyncio task which will
+    then do a caget to get pv data for the element.
 
     Args:
         lattice: The pytac lattice being used by the virtual machine.
@@ -351,7 +351,7 @@ async def generate_pv_limits(
         ("pv", "upper", "lower", "precision", "drive_high", "drive_low", "scan", "mdel")
     ]
     pvs: list[str] = []
-    caget_handles: list[cothread.Spawn] = []
+    caget_handles: list[asyncio.Task] = []
     # Add limits for PVs connected to lattice element and the lattice itself
     pytac_items: list[pytac.lattice.Lattice | pytac.element.Element] = list(lattice)
     pytac_items.insert(0, lattice)
@@ -372,10 +372,7 @@ async def generate_mirrored_pvs(lattice: pytac.lattice.Lattice) -> CSVData:
     output_type:
         The type of output record to create, only 'ai', 'longIn',
         'Waveform' types are currently supported; if '' then output to an
-        existing in record already created in VirtacServer, 'caput' is also a
-        special case it creates a mask for cothread.catools.caput calling
-        set(value) on this mask will call caput with the output PV and the
-        passed value.
+        existing in record already created in VirtacServer.
 
     mirror_type (The type of mirroring to apply):
         - basic: set the value of the input record to the output record.
