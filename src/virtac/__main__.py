@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import cast
 from warnings import warn
 
+import uvloop
 from aioca import CANothing, caget
 from atip.simulator import SimParams
 from softioc import asyncio_dispatcher, builder, softioc
@@ -21,6 +22,9 @@ __all__ = ["main"]
 LOG_FORMAT = "%(asctime)s %(message)s"
 DATADIR = Path(__file__).absolute().parent / "data"
 DEFAULT_RING_MODE = "I04"
+
+# This replaces the default asyncio task handler with a faster version
+uvloop.install()
 
 
 def parse_arguments():
