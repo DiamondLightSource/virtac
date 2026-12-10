@@ -21,6 +21,7 @@ dependencies = [
     "atip>=1.0.0",
     "epicscorelibs",
     "aioca",
+    "uvloop",
 ]
 
 dynamic = ["version"]
