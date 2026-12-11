@@ -15,7 +15,7 @@ description = "Diamond virtual accelerator"
 dependencies = [
     "numpy",
     "scipy",
-    "pytac>=2.0.0",
+    "pytac>=2.0.1",
     "cothread",
     "softioc",
     "atip>=1.0.0",
