@@ -5,7 +5,7 @@ import logging
 from collections.abc import Callable, Coroutine
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Any, TypeAlias, cast
+from typing import Any, cast
 
 import numpy
 import pytac
@@ -13,11 +13,9 @@ from aioca import Subscription, camonitor
 from softioc import builder
 from softioc.pythonSoftIoc import RecordWrapper
 
-RecordValueType: TypeAlias = int | float | numpy.ndarray
-PytacItemType: TypeAlias = pytac.lattice.EpicsLattice | pytac.element.Element
-CallbackType: TypeAlias = Callable[
-    [RecordValueType, int | None], Coroutine[Any, Any, None]
-]
+type RecordValueType = int | float | numpy.ndarray
+type PytacItemType = pytac.lattice.EpicsLattice | pytac.element.Element
+type CallbackType = Callable[[RecordValueType, int | None], Coroutine[Any, Any, None]]
 
 
 class RecordTypes(StrEnum):
