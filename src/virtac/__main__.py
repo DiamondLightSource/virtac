@@ -23,9 +23,6 @@ LOG_FORMAT = "%(asctime)s %(message)s"
 DATADIR = Path(__file__).absolute().parent / "data"
 DEFAULT_RING_MODE = "I04"
 
-# This replaces the default asyncio task handler with a faster version
-uvloop.install()
-
 
 def parse_arguments():
     """Parse command line arguments sent to virtac"""
@@ -215,7 +212,7 @@ def main() -> None:
     args = parse_arguments()
 
     def run_async_app() -> None:
-        asyncio.run(start_ioc(server_ready, stop_requested, args))
+        uvloop.run(start_ioc(server_ready, stop_requested, args))
 
     # We start the IOC in its own thread, which allows the main thread to be
     # used for the interactive shell
