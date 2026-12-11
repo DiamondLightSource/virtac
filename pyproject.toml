@@ -7,26 +7,27 @@ name = "virtac"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 description = "Diamond virtual accelerator"
 dependencies = [
     "numpy",
     "scipy",
-    "pytac>=2.0.0",
+    "pytac>=2.0.1",
     "cothread",
     "softioc",
     "atip>=1.0.0",
     "epicscorelibs",
     "aioca",
+    "uvloop",
 ]
 
 dynamic = ["version"]
 license.file = "LICENSE"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 
 [project.optional-dependencies]
 dev = [
@@ -107,7 +108,8 @@ allowlist_externals =
 commands =
     pre-commit: pre-commit run --all-files --show-diff-on-failure {posargs}
     type-checking: mypy src tests {posargs}
-    tests: pytest --cov=virtac --cov-report term --cov-report xml:cov.xml {posargs}
+#   tests: pytest --cov=virtac --cov-report term --cov-report xml:cov.xml {posargs}
+    tests: pytest
     docs: sphinx-{posargs:build -E --keep-going} -T docs build/html
 """
 # Add -W flag to sphinx-build if you want to fail on warnings

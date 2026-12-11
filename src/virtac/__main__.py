@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import cast
 from warnings import warn
 
+import uvloop
 from aioca import CANothing, caget
 from atip.simulator import SimParams
 from softioc import asyncio_dispatcher, builder, softioc
@@ -211,7 +212,7 @@ def main() -> None:
     args = parse_arguments()
 
     def run_async_app() -> None:
-        asyncio.run(start_ioc(server_ready, stop_requested, args))
+        uvloop.run(start_ioc(server_ready, stop_requested, args))
 
     # We start the IOC in its own thread, which allows the main thread to be
     # used for the interactive shell
