@@ -99,7 +99,7 @@ class BasePV:
             name: The name of the softioc record that has just been set to.
         """
         if __debug__:
-            logging.debug("Read value %s on pv %s", value, name)
+            logging.debug(f"Read value {value} on pv {name}")
 
     def set_record_field(self, field: str, value: RecordValueType) -> None:
         """Set a field on this PVs softioc record.
@@ -299,7 +299,7 @@ class ReadWriteSimPV(ReadSimPV):
             name: The name of self._record object.
         """
         if __debug__:
-            logging.debug("Read value %s on pv %s", value, name)
+            logging.debug(f"Read value {value} on pv {name}")
 
         if self._offset_record is not None:
             offset = await self._offset_record.get_value()
@@ -324,7 +324,7 @@ class ReadWriteSimPV(ReadSimPV):
         if offset is not None:
             value += offset
             if __debug__:
-                logging.debug("Adding offset of: %s new value is: %s", offset, value)
+                logging.debug(f"Adding offset of: {offset} new value is: {value}")
 
         # Some PVs such as the LI-RF-MOSC-01:FREQ PV have multiple pytac elements which
         # are all updated from the same PV value.
@@ -335,11 +335,8 @@ class ReadWriteSimPV(ReadSimPV):
         for item in self._pytac_items:
             if __debug__:
                 logging.debug(
-                    "Updating field %s on lattice element %s for pv: %s to val: %s",
-                    self._pytac_field,
-                    item,
-                    self.name,
-                    value,
+                    f"Updating field {self._pytac_field} on lattice element {item} "
+                    "for pv: {self.name} to val: {value}"
                 )
             await item.set_value(
                 self._pytac_field,
