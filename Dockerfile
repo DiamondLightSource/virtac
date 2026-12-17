@@ -31,6 +31,7 @@ COPY --from=build /venv/ /venv/
 ENV PATH=/venv/bin:$PATH
 ENV EPICS_CA_SERVER_PORT=8064
 ENV EPICS_CA_REPEATER_PORT=8065
+ENV PYTHONOPTIMIZE=1
 
 # change this entrypoint if it is not the same as the repo
 ENTRYPOINT ["virtac"]
