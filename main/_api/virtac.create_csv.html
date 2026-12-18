@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>virtac.create_csv &#8212; virtac 0.5.1.dev4+g97a46ef14 documentation</title>
+    <title>virtac.create_csv &#8212; virtac 0.5.1.dev17+g644571761 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -35,12 +35,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=cf6213bf"></script>
+    <script src="../_static/documentation_options.js?v=3b8b623f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -48,7 +48,7 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_api/virtac.create_csv';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://DiamondLightSource.github.io/virtac/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -493,7 +493,7 @@ using CA port 5064 whenever the csv files need updating.</p>
 <td><p>Structure of data:</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#virtac.create_csv.generate_pv_limits" title="virtac.create_csv.generate_pv_limits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_pv_limits</span></code></a></p></td>
-<td><p>Loop through each element in the lattice and spawn a cothread which will then do a caget to get pv data for the element.</p></td>
+<td><p>Loop through each element in the lattice and spawn a new asyncio task which will then do a caget to get pv data for the element.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#virtac.create_csv.generate_tune_pvs" title="virtac.create_csv.generate_tune_pvs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_tune_pvs</span></code></a></p></td>
 <td><p>Get the PVs associated with the tune feedback system, the structure of data is:</p></td>
@@ -599,8 +599,8 @@ all normal PVS.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="virtac.create_csv.generate_pv_limits">
 <span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">virtac.create_csv.</span></span><span class="sig-name descname"><span class="pre">generate_pv_limits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lattice</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Lattice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offline</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/virtac/create_csv.html#generate_pv_limits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#virtac.create_csv.generate_pv_limits" title="Link to this definition">#</a></dt>
-<dd><p>Loop through each element in the lattice and spawn a cothread which will then
-do a caget to get pv data for the element.</p>
+<dd><p>Loop through each element in the lattice and spawn a new asyncio task which will
+then do a caget to get pv data for the element.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>lattice</strong> – The pytac lattice being used by the virtual machine.</p>
@@ -618,10 +618,7 @@ do a caget to get pv data for the element.</p>
 <dl class="simple">
 <dt>output_type:</dt><dd><p>The type of output record to create, only ‘ai’, ‘longIn’,
 ‘Waveform’ types are currently supported; if ‘’ then output to an
-existing in record already created in VirtacServer, ‘caput’ is also a
-special case it creates a mask for cothread.catools.caput calling
-set(value) on this mask will call caput with the output PV and the
-passed value.</p>
+existing in record already created in VirtacServer.</p>
 </dd>
 <dt>mirror_type (The type of mirroring to apply):</dt><dd><ul class="simple">
 <li><p>basic: set the value of the input record to the output record.</p></li>
@@ -806,8 +803,8 @@ already exists it will be overwritten.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -819,7 +816,7 @@ already exists it will be overwritten.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

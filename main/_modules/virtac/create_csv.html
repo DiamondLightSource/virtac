@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>virtac.create_csv &#8212; virtac 0.5.1.dev4+g97a46ef14 documentation</title>
+    <title>virtac.create_csv &#8212; virtac 0.5.1.dev17+g644571761 documentation</title>
   
   
   
@@ -25,8 +25,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -34,12 +34,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=cf6213bf"></script>
+    <script src="../../_static/documentation_options.js?v=3b8b623f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -47,7 +47,7 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/virtac/create_csv';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://DiamondLightSource.github.io/virtac/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -451,10 +451,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">atip</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">cothread</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pytac</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">cothread.catools</span><span class="w"> </span><span class="kn">import</span> <span class="n">FORMAT_CTRL</span><span class="p">,</span> <span class="n">caget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aioca</span><span class="w"> </span><span class="kn">import</span> <span class="n">FORMAT_CTRL</span><span class="p">,</span> <span class="n">caget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">epicscorelibs.ca.dbr</span><span class="w"> </span><span class="kn">import</span> <span class="n">dbr_ctrl_double</span>
 
 <span class="c1"># Type alias for data to be stored in VIRTAC csv files</span>
 <span class="n">CSVData</span> <span class="o">=</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span>
@@ -692,11 +692,11 @@
 <a class="viewcode-back" href="../../_api/virtac.create_csv.html#virtac.create_csv.get_dummy_ctrl_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_dummy_ctrl_data</span><span class="p">(</span>
     <span class="n">pv_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">families</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">ringmode</span><span class="p">:</span> <span class="nb">str</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cothread</span><span class="o">.</span><span class="n">dbr</span><span class="o">.</span><span class="n">dbr_ctrl_double</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dbr_ctrl_double</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""If running in offline mode, instead of getting limits data from live PVs, we</span>
 <span class="sd">    create some dummy data."""</span>
 
-    <span class="n">dummy_ctrl_data</span> <span class="o">=</span> <span class="n">cothread</span><span class="o">.</span><span class="n">dbr</span><span class="o">.</span><span class="n">dbr_ctrl_double</span><span class="p">()</span>
+    <span class="n">dummy_ctrl_data</span> <span class="o">=</span> <span class="n">dbr_ctrl_double</span><span class="p">()</span>
     <span class="n">limits_data</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">get_d2_dummy_limits</span><span class="p">()</span> <span class="k">if</span> <span class="n">ringmode</span> <span class="ow">in</span> <span class="n">D2_RING_MODES</span> <span class="k">else</span> <span class="n">get_d1_dummy_limits</span><span class="p">()</span>
     <span class="p">)</span>
@@ -797,8 +797,8 @@
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">generate_pv_limits</span><span class="p">(</span>
     <span class="n">lattice</span><span class="p">:</span> <span class="n">pytac</span><span class="o">.</span><span class="n">lattice</span><span class="o">.</span><span class="n">Lattice</span><span class="p">,</span> <span class="n">offline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CSVData</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Loop through each element in the lattice and spawn a cothread which will then</span>
-<span class="sd">    do a caget to get pv data for the element.</span>
+<span class="w">    </span><span class="sd">"""Loop through each element in the lattice and spawn a new asyncio task which will</span>
+<span class="sd">    then do a caget to get pv data for the element.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        lattice: The pytac lattice being used by the virtual machine.</span>
@@ -810,7 +810,7 @@
         <span class="p">(</span><span class="s2">"pv"</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">,</span> <span class="s2">"lower"</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">,</span> <span class="s2">"drive_high"</span><span class="p">,</span> <span class="s2">"drive_low"</span><span class="p">,</span> <span class="s2">"scan"</span><span class="p">,</span> <span class="s2">"mdel"</span><span class="p">)</span>
     <span class="p">]</span>
     <span class="n">pvs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">caget_handles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">cothread</span><span class="o">.</span><span class="n">Spawn</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">caget_handles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Task</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="c1"># Add limits for PVs connected to lattice element and the lattice itself</span>
     <span class="n">pytac_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">pytac</span><span class="o">.</span><span class="n">lattice</span><span class="o">.</span><span class="n">Lattice</span> <span class="o">|</span> <span class="n">pytac</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">lattice</span><span class="p">)</span>
     <span class="n">pytac_items</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lattice</span><span class="p">)</span>
@@ -834,10 +834,7 @@
 <span class="sd">    output_type:</span>
 <span class="sd">        The type of output record to create, only 'ai', 'longIn',</span>
 <span class="sd">        'Waveform' types are currently supported; if '' then output to an</span>
-<span class="sd">        existing in record already created in VirtacServer, 'caput' is also a</span>
-<span class="sd">        special case it creates a mask for cothread.catools.caput calling</span>
-<span class="sd">        set(value) on this mask will call caput with the output PV and the</span>
-<span class="sd">        passed value.</span>
+<span class="sd">        existing in record already created in VirtacServer.</span>
 
 <span class="sd">    mirror_type (The type of mirroring to apply):</span>
 <span class="sd">        - basic: set the value of the input record to the output record.</span>
@@ -1164,8 +1161,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1177,7 +1174,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
